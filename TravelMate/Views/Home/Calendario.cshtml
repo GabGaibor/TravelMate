@@ -1,0 +1,139 @@
+@{
+    Layout = null; // Para que se vea como una app móvil pura
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendario - TravelMate</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; color: #333; }
+        .app-container { max-width: 700px; margin: 0 auto; background: white; min-height: 100vh; position: relative; padding-bottom: 100px; }
+        
+        /* Header con iconos de arriba */
+        .header-app { padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        
+        /* Card del Calendario superior */
+        .calendar-selector {
+            background: white; border-radius: 30px; padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin: 0 20px 25px 20px;
+        }
+        .day-col { text-align: center; flex: 1; padding: 10px 5px; border-radius: 15px; color: #666; }
+        .day-col b { display: block; font-size: 1.1rem; }
+        .day-active { background-color: #c0392b; color: white !important; box-shadow: 0 5px 15px rgba(192,57,43,0.3); }
+
+        /* Tarjetas de Itinerario */
+        .itinerary-item {
+            background: white; border: 1px solid #f0f0f0; border-radius: 20px;
+            margin: 0 20px 15px 20px; padding: 15px;
+        }
+        .flight-info { display: flex; align-items: center; justify-content: space-between; }
+        .dashed-line { flex-grow: 1; border-bottom: 2px dashed #ddd; margin: 0 15px; position: relative; }
+        .plane-icon { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: white; padding: 0 5px; color: #26aba3; }
+
+        /* Navbar Inferior Estilo Figma */
+        .bottom-nav {
+            position: fixed; bottom: 0; width: 100%; max-width: 700px;
+            background: white; display: flex; justify-content: space-around;
+            align-items: center; padding: 10px 0; border-top: 1px solid #eee;
+        }
+        .nav-link-custom { text-align: center; color: #999; text-decoration: none; font-size: 0.7rem; }
+        .nav-link-custom.active { color: #26aba3; }
+        .nav-link-custom i { font-size: 1.5rem; display: block; }
+        
+        .search-bubble {
+            background: #26aba3; color: white; width: 50px; height: 50px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            margin-top: -40px; border: 4px solid white; box-shadow: 0 5px 15px rgba(38,171,163,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header-app">
+        <h5 class="fw-bold m-0">Calendario</h5>
+        <div class="d-flex gap-3 text-secondary">
+            <i class="bi bi-question-circle fs-5"></i>
+            <i class="bi bi-bell fs-5"></i>
+            <i class="bi bi-person-circle fs-5"></i>
+        </div>
+    </div>
+
+    <div class="calendar-selector">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold fs-5">22 de Diciembre</span>
+            <div class="text-secondary"><i class="bi bi-chevron-left me-2"></i> <i class="bi bi-chevron-right"></i></div>
+        </div>
+        <div class="d-flex justify-content-between">
+            <div class="day-col"><span>D</span><b>18</b></div>
+            <div class="day-col"><span>L</span><b>19</b></div>
+            <div class="day-col"><span>M</span><b>20</b></div>
+            <div class="day-col"><span>M</span><b>21</b></div>
+            <div class="day-col day-active"><span>J</span><b>22</b></div>
+            <div class="day-col"><span>V</span><b>23</b></div>
+            <div class="day-col"><span>S</span><b>24</b></div>
+        </div>
+    </div>
+
+    <div class="px-4 d-flex justify-content-between align-items-center mb-3">
+        <h6 class="fw-bold m-0">Mi calendario</h6>
+        <span class="text-success small fw-bold">Ver todo <i class="bi bi-chevron-right"></i></span>
+    </div>
+
+    <div class="itinerary-item">
+        <div class="small text-muted mb-2"><i class="bi bi-calendar3 me-2"></i> 22 de Diciembre 2024</div>
+        <div class="flight-info">
+            <div class="text-center">
+                <h4 class="fw-bold mb-0">UIO</h4>
+                <small class="text-muted">05:30</small>
+            </div>
+            <div class="dashed-line text-center">
+                <i class="bi bi-airplane-fill plane-icon"></i>
+                <div style="font-size: 9px; margin-top: 10px;" class="text-muted">13h00 American • Directo</div>
+            </div>
+            <div class="text-center">
+                <h4 class="fw-bold mb-0">NVD</h4>
+                <small class="text-muted">18:30</small>
+            </div>
+        </div>
+        <div class="d-flex justify-content-between mt-3 pt-2 border-top extra-small">
+            <span class="text-muted">ID vuelo</span>
+            <span class="fw-bold">LMN05</span>
+        </div>
+    </div>
+
+    <div class="itinerary-item d-flex align-items-center gap-3">
+        <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/69653904.jpg?k=6654421e08d0a7bd32911aa14c956a7461bc43e307fcd33edd4bcb2d54f7e25a&o=&hp=1" class="rounded-3" width="65" height="65" style="object-fit: cover;">
+        <div class="flex-grow-1">
+            <small class="text-muted">22 de Diciembre 2024</small>
+            <h6 class="fw-bold mb-0">Paris Las Vegas Hotel & Casino <i class="bi bi-chevron-right small"></i></h6>
+            <small class="text-muted"><i class="bi bi-geo-alt-fill"></i> Las Vegas Strip, NV 89109</small>
+        </div>
+    </div>
+
+    <div class="bottom-nav">
+        <a asp-action="Index" class="nav-link-custom">
+            <i class="bi bi-house"></i>Inicio
+        </a>
+        <a href="#" class="nav-link-custom active">
+            <i class="bi bi-calendar-check-fill"></i>Calendario
+        </a>
+        <div class="search-bubble">
+            <i class="bi bi-search fs-5"></i>
+        </div>
+        <a href="#" class="nav-link-custom">
+            <i class="bi bi-chat-dots"></i>Chat IA
+        </a>
+        <a href="#" class="nav-link-custom">
+            <i class="bi bi-person"></i>Perfil
+        </a>
+    </div>
+</div>
+
+</body>
+</html>

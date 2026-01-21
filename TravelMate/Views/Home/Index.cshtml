@@ -1,0 +1,42 @@
+﻿@model List<TravelMate.Models.Destino>
+
+<div class="container text-center mt-5">
+    <h1 class="display-4 fw-bold">Tu compañero inteligente</h1>
+    <h1 class="display-4 fw-bold">para viajes <span class="custom-underline">inolvidables</span></h1>
+    
+    <div class="row mt-5">
+        <div class="col-md-10 offset-md-1">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold mb-0">Destinos recomendados</h3>
+                <span class="text-primary" style="cursor:pointer">Ver todos ></span>
+            </div>
+            
+            <div class="row">
+                @foreach (var item in Model)
+                {
+                    <div class="col-md-6 mb-4">
+                        <a asp-controller="Home" asp-action="Detalles" class="text-decoration-none text-dark text-start">
+                            <div class="card border-0 shadow-sm custom-card position-relative">
+                                
+                                <div class="position-absolute top-0 end-0 m-3 bg-white rounded-circle p-2 shadow-sm" style="z-index: 10;">
+                                    <i class="bi bi-bookmark"></i>
+                                </div>
+
+                                <img src="@item.ImagenUrl" class="card-img-top rounded-4" alt="@item.Nombre" style="height: 250px; object-fit: cover;">
+                                
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between">
+                                        <h5 class="card-title fw-bold">@item.Nombre</h5>
+                                        <span class="text-warning fw-bold">★ @item.Puntuacion</span>
+                                    </div>
+                                    <p class="text-muted small"><i class="bi bi-geo-alt"></i> @item.Ubicacion</p>
+                                    
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

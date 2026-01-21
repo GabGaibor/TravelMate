@@ -1,0 +1,133 @@
+@model TravelMate.Models.Destino
+
+@{
+    ViewData["Title"] = "Mapa de Ubicación";
+}
+
+<style>
+    /* Contenedor principal más ancho */
+    .map-main-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    /* El marco del mapa ahora es mucho más grande */
+    .map-frame {
+        position: relative;
+        width: 100%;
+        height: 700px; /* Aumentamos la altura significativamente */
+        background-color: #e5e3df;
+        border-radius: 40px;
+        overflow: hidden;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+    }
+
+    .map-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Esto hace que la imagen llene todo el espacio sin deformarse */
+    }
+
+    /* Tarjetas de pines mejor posicionadas */
+    .pin-card {
+        position: absolute;
+        background: rgba(45, 52, 54, 0.9);
+        backdrop-filter: blur(5px);
+        color: white;
+        padding: 10px 15px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        transition: transform 0.3s;
+        cursor: pointer;
+    }
+
+    .pin-card:hover {
+        transform: scale(1.05);
+    }
+
+    .pin-card img {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+        object-fit: cover;
+    }
+
+    /* Tarjeta informativa inferior más elegante y ancha */
+    .map-info-panel {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 600px;
+        background: rgba(45, 52, 54, 0.95);
+        border-radius: 30px;
+        padding: 25px;
+        color: white;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    .btn-action-map {
+        background-color: #26aba3;
+        color: white;
+        border: none;
+        border-radius: 18px;
+        padding: 15px;
+        width: 100%;
+        font-weight: bold;
+        font-size: 1.1rem;
+        margin-top: 15px;
+        transition: 0.3s;
+    }
+
+    .btn-action-map:hover {
+        background-color: #1e8a83;
+    }
+</style>
+
+<div class="container map-main-container mt-4">
+    <div class="mb-3">
+        <a asp-action="Detalles" class="text-dark text-decoration-none fw-bold">
+            <i class="bi bi-arrow-left fs-4 me-2"></i> Detalles
+        </a>
+    </div>
+
+    <div class="map-frame">
+        <img src="https://turismo.org/wp-content/uploads/2017/07/mapa-de-las-vegas.gif" class="map-image" alt="Mapa de Las Vegas">
+
+        <div class="pin-card" style="top: 20%; left: 40%;">
+            <img src="https://www.internationalboost.com/wp-content/uploads/2014/11/las-vegas-paris-hotel.jpg" alt="Paris Hotel">
+            <div>
+                <div class="fw-bold">Paris Las Vegas</div>
+                <div class="small opacity-75">Hotel & Casino</div>
+            </div>
+        </div>
+
+        <div class="pin-card" style="top: 50%; left: 25%;">
+            <img src="https://cache.marriott.com/content/dam/marriott-renditions/LASST/lasst-exterior-0049-hor-feat.jpg?output-quality=70&interpolation=progressive-bilinear&downsize=1920px:*" alt="Marriott">
+            <div>
+                <div class="fw-bold">Las Vegas Marriott</div>
+                <div class="small opacity-75">Hospedaje de lujo</div>
+            </div>
+        </div>
+
+        <div class="map-info-panel">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h4 class="mb-0 fw-bold">Paris Las Vegas Hotel & Casino</h4>
+                <span class="text-warning fs-5"><i class="bi bi-star-fill"></i> 4.0</span>
+            </div>
+            
+            <div class="d-flex flex-column gap-1 opacity-75 mb-3">
+                <span><i class="bi bi-geo-alt-fill me-2"></i> Las Vegas Strip, NV 89109</span>
+                <span><i class="bi bi-clock-fill me-2"></i> 10 minutos al centro de Las Vegas</span>
+            </div>
+            
+            <a asp-controller="Home" asp-action="Calendario" class="btn-action-map text-decoration-none d-block text-center">
+            Ver calendario
+            </a>
+        </div>
+    </div>
+</div>
